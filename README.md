@@ -1,5 +1,11 @@
 # Bulk employee upload
 
+## Submission links
+
+- GitHub repository: https://github.com/sashutoshcareer-stack/bulk-employee-upload
+- Live interview demo: https://peopleops-interview.vercel.app
+- Submission archive: `project-interview.zip`
+
 **[Try the interview demo on Vercel](https://peopleops-interview.vercel.app/)**. Use the Sample CSV and Corrected CSV downloads to try the workflow. The sample adds one employee, skips one duplicate and reports one invalid row. The corrected file adds one more employee. Reset demo restores the 50 original records in this browser.
 
 The hosted preview runs the Python validator in a web worker and stores records locally in IndexedDB. Use synthetic data only. To evaluate the real FastAPI endpoints, PostgreSQL storage and concurrency controls, run the full stack below.
