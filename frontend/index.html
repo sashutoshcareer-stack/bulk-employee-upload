@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee directory · PeopleOps</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="theme.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="upload.js"></script>
+  </head>
+  <body>
+    <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="i-up" viewBox="0 0 24 24">
+        <path d="M12 15V3M7 8l5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5" />
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 15V3M7 10l5 5 5-5M4 14v5q0 2 2 2h12q2 0 2-2v-5" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
+        <circle cx="9.5" cy="7" r="2.5" />
+        <circle cx="14.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true" width="36" height="36">
+            <rect width="40" height="40" rx="12" fill="#5946e8" />
+            <circle cx="15" cy="13" r="5" fill="white" />
+            <circle cx="26" cy="14" r="4" fill="#c4bdff" />
+            <path fill="#c4bdff" d="M18 29a8 9 0 0 1 16 0q0 2-2 2H20Z" />
+            <path fill="white" d="M6 29a9 9 0 0 1 18 0q0 2-2 2H8q-2 0-2-2" /></svg
+          >PeopleOps
+        </div>
+        <button id="guide" class="plain">
+          <svg><use href="#i-book" /></svg>Import guide
+        </button>
+        <button id="theme" class="square" aria-label="Toggle dark theme">
+          <svg><use href="#i-moon" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <h1>Employee directory</h1>
+        <span id="count" role="status"></span>
+        <a
+          class="button template"
+          href="employees.csv"
+          aria-label="Download CSV template"
+          title="Download CSV template"
+          download
+          ><svg><use href="#i-down" /></svg>CSV template</a
+        >
+      </div>
+      <section id="drop" aria-labelledby="import-title">
+        <img src="folder.svg" alt="" width="114" height="100" />
+        <div class="summary">
+          <h2 id="import-title">Import employees</h2>
+          <p id="status" role="status">Drop a CSV file here or choose a file to upload.</p>
+          <small id="limits">UTF-8 CSV · Up to 50,000 rows · 16 MiB max</small>
+          <progress hidden id="progress" aria-label="Import progress"></progress>
+        </div>
+        <div class="actions">
+          <input type="file" id="file" name="file" accept=".csv" hidden />
+          <button id="remove" hidden>Remove</button>
+          <button id="choose" class="primary">
+            <svg><use href="#i-up" /></svg><span id="choice-label">Choose file</span>
+          </button>
+          <button id="submit" class="primary" hidden>Import CSV</button>
+          <button id="retry" hidden>Check status</button>
+          <a id="report" class="button" hidden download
+            ><svg><use href="#i-down" /></svg>Error report</a
+          >
+        </div>
+      </section>
+      <section class="panel" aria-label="Employees">
+        <div class="tools">
+          <label class="search"
+            ><svg><use href="#i-search" /></svg>
+            <input
+              id="search"
+              type="search"
+              maxlength="100"
+              aria-label="Search employees"
+              placeholder="Search employees…"
+            />
+          </label>
+          <label class="filter" hidden
+            ><svg><use href="#i-filter" /></svg>
+            <select id="department" aria-label="Department">
+              <option value="">All departments</option>
+            </select>
+            <svg><use href="#i-right" /></svg>
+          </label>
+          <div class="switch" role="group" aria-label="Directory view">
+            <button
+              class="square"
+              id="list"
+              aria-label="List view"
+              title="List view"
+              aria-pressed="true"
+            >
+              <svg><use href="#i-list" /></svg>
+            </button>
+            <button
+              class="square"
+              id="grid"
+              aria-label="Grid view"
+              title="Grid view"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-grid" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="directory">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Mobile</th>
+                <th>Joined</th>
+                <th aria-label="Details"></th>
+              </tr>
+            </thead>
+            <tbody id="employees"></tbody>
+          </table>
+          <div id="cards" hidden></div>
+        </div>
+        <div id="notice" role="status">
+          <p id="message">Loading employees…</p>
+          <button id="reset" hidden>Clear filters</button>
+        </div>
+        <div class="pages">
+          <span id="page" role="status"></span>
+          <button id="prev" disabled>Previous</button>
+          <button id="next" disabled>Next</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <button id="close" class="square" aria-label="Close">
+        <svg><use href="#i-x" /></svg>
+      </button>
+      <h2 id="modal-title"></h2>
+      <div id="details"></div>
+    </dialog>
+    <template id="arrow"
+      ><svg class="arrow" aria-hidden="true"><use href="#i-right" /></svg
+    ></template>
+    <template id="instructions">
+      <ol>
+        <li>
+          Download the CSV template. Keep the nine columns in the same order. Only email is
+          optional.
+        </li>
+        <li>
+          Use DD-MM-YYYY for both dates, F or M for gender and 10 digits for mobile. Preserve
+          leading zeros.
+        </li>
+        <li>
+          Save as UTF-8 CSV. Choose the file, check its name and size, then select
+          <strong>Import CSV</strong>.
+        </li>
+        <li>
+          Download the error report to find rejected rows. Correct the original file and import it
+          again.
+        </li>
+      </ol>
+      <p>
+        Matching names, date of birth and mobile identify a duplicate. Existing records stay
+        unchanged.
+      </p>
+      <a class="button primary" href="employees.csv" download>Download CSV template</a>
+    </template>
+  </body>
+</html>

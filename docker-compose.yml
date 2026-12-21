@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: employees
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-admin-only}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-local-demo-only}
+    volumes:
+      - employees:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d employees -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  backend:
+    build: .
+    environment: &database
+      DATABASE_URL: postgresql://employee_app@db/employees
+      PGPASSWORD: ${APP_DB_PASSWORD:-local-demo-only}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    environment: *database
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  employees: {}
