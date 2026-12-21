@@ -41,7 +41,7 @@ The implementation will use a simple FastAPI backend, PostgreSQL, and a plain HT
 5. **Verification and documentation**
    - Run focused unit and integration tests.
    - Exercise the full Docker Compose flow with both supplied upload fixtures.
-   - Add `spec.md`, `plan.md`, `ai-log.md`, `README.md`, and root `docker-compose.yml`.
+   - Add `spec.md`, `plan.md`, `README.md`, and root `docker-compose.yml`.
 
 ## Data Model
 

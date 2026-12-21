@@ -65,4 +65,4 @@ To use an existing Microsoft Edge installation, set `$env:BROWSER_CHANNEL="msedg
 
 Only the loopback interface is published. This demo has no sign-in. Anyone with local access can read employee records and submit files. Use synthetic data. Set `POSTGRES_PASSWORD` and `APP_DB_PASSWORD` in an untracked `.env` before first startup to replace the demo passwords. Existing volumes retain their original credentials.
 
-See [implementation.md](implementation.md) for the code map, endpoints, verification and limitations, [spec.md](spec.md) for decisions, [plan.md](plan.md) for the original plan and [ai-log.md](ai-log.md) for the AI work record.
+See [spec.md](spec.md) for decisions and [plan.md](plan.md) for the implementation plan.
