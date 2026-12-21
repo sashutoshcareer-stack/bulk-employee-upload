@@ -65,10 +65,3 @@ python -m playwright install chromium
 python -m pytest -q tests/browser_workflow.py
 ```
 
-To use an existing Microsoft Edge installation, set `$env:BROWSER_CHANNEL="msedge"` in PowerShell and skip the Chromium download. The test starts a loopback server on a free port using a temporary PostgreSQL schema.
-
-## Local use
-
-Only the loopback interface is published. This demo has no sign-in. Anyone with local access can read employee records and submit files. Use synthetic data. Set `POSTGRES_PASSWORD` and `APP_DB_PASSWORD` in an untracked `.env` before first startup to replace the demo passwords. Existing volumes retain their original credentials.
-
-See [spec.md](spec.md) for implementation decisions.
